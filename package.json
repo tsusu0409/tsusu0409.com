@@ -11,6 +11,7 @@
     "data:posts": "tsx src/scripts/refresh-posts.ts",
     "data:spotify": "tsx src/scripts/refresh-spotify.ts",
     "data:spotify-token": "tsx src/scripts/get-spotify-token.ts",
+    "images:optimize": "tsx src/scripts/optimize-images.ts",
     "test:unit": "node --import tsx --test tests/*.test.ts",
     "test:migration": "node scripts/verify-migration.mjs"
   },

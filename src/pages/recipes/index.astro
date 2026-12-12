@@ -44,7 +44,7 @@ const categories = [
       <div class="grid gap-6 pc:grid-cols-3 pc:gap-8">
         {recipes.map(({ id, data }) => (
           <a href={`/recipes/${id}/`} class="group flex flex-col bg-paper" data-category={data.category}>
-            <img src={data.image} alt={data.imageAlt} loading="lazy" class="aspect-video w-full object-cover" />
+            <img src={data.image} alt={data.imageAlt} loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
             <div class="flex flex-col gap-3 p-4 pc:p-6">
               <p class="text-label font-medium text-muted">{RECIPE_CATEGORIES[data.category]}</p>
               <h2 class="text-sub font-medium group-hover:underline max-pc:text-[18px]">{data.title}</h2>

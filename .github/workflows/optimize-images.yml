@@ -1,0 +1,47 @@
+name: Optimize blog and recipe images
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'public/blogImages/**'
+      - 'public/recipeImages/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optimize-images
+  cancel-in-progress: false
+
+jobs:
+  optimize:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          check-latest: true
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Optimize images to AVIF
+        run: npm run images:optimize
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A public/blogImages public/recipeImages src/content/blog src/content/recipes
+          if ! git diff --cached --quiet; then
+            git commit -m "perf(images): optimize blog and recipe images to AVIF [skip actions]"
+            git push
+          fi
