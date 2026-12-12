@@ -13,6 +13,7 @@ Astro + Tailwind CSS の個人サイト（v4）。デザインは Figma「ver4.0
 | `npm run test:migration` | 旧サイトからの移行検証（記事本文・public・Spotify） |
 | `npm run data:posts` | note / おもしろ界隈 / Qiita / Zenn の RSS を `src/data/external-posts.json` へ累積マージ |
 | `npm run data:spotify` | Spotify の月別プレイリストを `src/data/spotify-playlists.json` へ保存（`.env` に `SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET / SPOTIFY_REFRESH_TOKEN`） |
+| `npm run images:optimize` | `public/blogImages/` と `public/recipeImages/` の JPEG/PNG を長辺 1280px 上限の AVIF に変換し、Markdown 内の参照パスも更新 |
 
 ## コンテンツ
 
