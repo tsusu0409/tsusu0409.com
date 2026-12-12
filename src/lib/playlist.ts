@@ -33,6 +33,41 @@ export interface Month {
   image?: string;
 }
 
+type Image = { url: string; width?: number | null; height?: number | null };
+const slimImages = (images?: Image[] | null) =>
+  (images ?? []).map(({ url, width, height }) => ({ url, width, height }));
+
+/**
+ * APIの返り値から表示に使う項目だけを残す（id はキャッシュ照合用）。
+ * popularity・available_markets など日々変わる項目を保存しないことで、
+ * プレイリストの中身が変わらない日はJSONに差分が出ないようにする。
+ */
+export function slimPlaylist(p: any) {
+  return {
+    id: p.id,
+    name: p.name,
+    external_urls: { spotify: p.external_urls?.spotify },
+    images: slimImages(p.images),
+    tracks: {
+      total: p.tracks?.total ?? 0,
+      items: (p.tracks?.items ?? []).map((item: any) => {
+        const t = item?.track;
+        if (!t) return { track: null };
+        return {
+          track: {
+            id: t.id,
+            name: t.name,
+            duration_ms: t.duration_ms,
+            external_urls: { spotify: t.external_urls?.spotify },
+            artists: (t.artists ?? []).map((a: any) => ({ name: a.name })),
+            album: { name: t.album?.name, images: slimImages(t.album?.images) },
+          },
+        };
+      }),
+    },
+  };
+}
+
 /** 一覧用には小さい画像、カバー用には中サイズを選ぶ */
 const pickImage = (images: { url: string; width?: number }[] = [], min: number) =>
   [...images].sort((a, b) => (a.width ?? 0) - (b.width ?? 0)).find((i) => (i.width ?? 0) >= min)?.url ?? images[0]?.url;

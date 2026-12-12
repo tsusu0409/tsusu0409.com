@@ -2,6 +2,7 @@
 // usage: npm run data:spotify
 import dotenv from 'dotenv';
 import { pathToFileURL } from 'node:url';
+import { slimPlaylist } from '../lib/playlist';
 dotenv.config();
 
 interface SpotifyPlaylist {
@@ -269,7 +270,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const OUTPUT = 'src/data/spotify-playlists.json';
   // 前回データが無い・壊れている場合は全件取得になる
   const cached = await fs.readFile(OUTPUT, 'utf8').then(JSON.parse).catch(() => []);
-  const data = await getSpotifyData(cached);
+  // 保存するのは表示に必要な項目だけ（キャッシュ分も同じ形にそろえる）
+  const data = (await getSpotifyData(cached)).map(slimPlaylist);
   const tracks = data.reduce((n, p) => n + p.tracks.items.length, 0);
   if (!data.length || !tracks) throw new Error('取得結果が空のため保存しません');
   // 一時ファイルに書いてから置き換え、失敗時は前回データを残す

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { formatDate, mergePosts, pageHref, paginate, pageCount, postYear, toPlainText, type Post } from '../src/lib/posts';
-import { archiveRows, toMonths } from '../src/lib/playlist';
+import { archiveRows, slimPlaylist, toMonths } from '../src/lib/playlist';
 import { parseMeta } from '../src/lib/markdown/code.mjs';
 
 const post = (href: string, publishedAt: string, sourceKind: Post['sourceKind'] = 'external'): Post => ({
@@ -64,6 +64,28 @@ test('toMonths: null曲・名前なし曲を飛ばし、新しい月順', () => 
     { name: 'not a month', tracks: { total: 0, items: [] } },
   ]);
   assert.deepEqual(months.map((m) => [m.key, m.tracks.length, m.duration]), [['2026.07', 1, '1h 1m'], ['2025.01', 1, '1m']]);
+});
+
+test('slimPlaylist: 変動する項目を捨て、表示結果は変えない', () => {
+  const raw = (popularity: number) => ({
+    id: 'p1', name: '2026.07', snapshot_id: 'x', external_urls: { spotify: 'https://open.spotify.com/playlist/p1' },
+    images: [{ url: 'https://i/cover', width: 640, height: 640 }],
+    tracks: { total: 2, next: null, items: [
+      { added_at: '2026-07-01T00:00:00Z', track: {
+        id: 't1', name: 'a', duration_ms: 60_000, popularity, available_markets: ['JP'],
+        external_urls: { spotify: 'https://open.spotify.com/track/t1' },
+        artists: [{ name: 'A', id: 'a1' }],
+        album: { name: 'Al', available_markets: ['JP'], images: [{ url: 'https://i/64', width: 64, height: 64 }] },
+      } },
+      { track: null },
+    ] },
+  });
+  const slim = slimPlaylist(raw(42));
+  assert.deepEqual(slim, slimPlaylist(raw(41)));
+  assert.equal(JSON.stringify(slim).includes('popularity'), false);
+  assert.equal(JSON.stringify(slim).includes('available_markets'), false);
+  assert.deepEqual(toMonths([slim]), toMonths([raw(42)]));
+  assert.deepEqual(slimPlaylist(slim), slim); // 保存済みデータに再適用しても変わらない
 });
 
 test('parseMeta: title と行番号フラグ', () => {
