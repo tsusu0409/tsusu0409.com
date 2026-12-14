@@ -23,7 +23,7 @@
       }
     ],
     "tracks": {
-      "total": 12,
+      "total": 14,
       "items": [
         {
           "track": {
@@ -459,6 +459,76 @@
                 },
                 {
                   "url": "https://i.scdn.co/image/ab67616d00004851622f662e338829fa837398e7",
+                  "width": 64,
+                  "height": 64
+                }
+              ]
+            }
+          }
+        },
+        {
+          "track": {
+            "id": "3cP6OMArtFqqjdsU7tZLz8",
+            "name": "THRONED",
+            "duration_ms": 254546,
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/3cP6OMArtFqqjdsU7tZLz8"
+            },
+            "artists": [
+              {
+                "name": "SARUKANI"
+              }
+            ],
+            "album": {
+              "name": "THRONED",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273de2c2edba13405fac98737ac",
+                  "width": 640,
+                  "height": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02de2c2edba13405fac98737ac",
+                  "width": 300,
+                  "height": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851de2c2edba13405fac98737ac",
+                  "width": 64,
+                  "height": 64
+                }
+              ]
+            }
+          }
+        },
+        {
+          "track": {
+            "id": "4lUdUM2jAoYuxdL5oCIXTt",
+            "name": "CROWN",
+            "duration_ms": 220173,
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/4lUdUM2jAoYuxdL5oCIXTt"
+            },
+            "artists": [
+              {
+                "name": "SARUKANI"
+              }
+            ],
+            "album": {
+              "name": "CROWN",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2734a867bfabdc1fb291ec0cce3",
+                  "width": 640,
+                  "height": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e024a867bfabdc1fb291ec0cce3",
+                  "width": 300,
+                  "height": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048514a867bfabdc1fb291ec0cce3",
                   "width": 64,
                   "height": 64
                 }
