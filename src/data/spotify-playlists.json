@@ -23,7 +23,7 @@
       }
     ],
     "tracks": {
-      "total": 14,
+      "total": 15,
       "items": [
         {
           "track": {
@@ -529,6 +529,47 @@
                 },
                 {
                   "url": "https://i.scdn.co/image/ab67616d000048514a867bfabdc1fb291ec0cce3",
+                  "width": 64,
+                  "height": 64
+                }
+              ]
+            }
+          }
+        },
+        {
+          "track": {
+            "id": "1jZkUCLq2qRSDmIuPmmvUD",
+            "name": "世界最後の音楽隊 (feat. 初音ミク)",
+            "duration_ms": 249600,
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/1jZkUCLq2qRSDmIuPmmvUD"
+            },
+            "artists": [
+              {
+                "name": "夏山よつぎ"
+              },
+              {
+                "name": "ど~ぱみん"
+              },
+              {
+                "name": "Hatsune Miku"
+              }
+            ],
+            "album": {
+              "name": "File://世界最後の音楽隊 (feat. 初音ミク)",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27316fbcc25c90db6f19d6d1fa9",
+                  "width": 640,
+                  "height": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0216fbcc25c90db6f19d6d1fa9",
+                  "width": 300,
+                  "height": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485116fbcc25c90db6f19d6d1fa9",
                   "width": 64,
                   "height": 64
                 }
