@@ -23,7 +23,7 @@
       }
     ],
     "tracks": {
-      "total": 15,
+      "total": 16,
       "items": [
         {
           "track": {
@@ -570,6 +570,44 @@
                 },
                 {
                   "url": "https://i.scdn.co/image/ab67616d0000485116fbcc25c90db6f19d6d1fa9",
+                  "width": 64,
+                  "height": 64
+                }
+              ]
+            }
+          }
+        },
+        {
+          "track": {
+            "id": "3lca3oPJceoWwcRgT0OpPv",
+            "name": "こたえて (feat. 初音ミク&鏡音リン&鏡音レン&巡音ルカ&MEIKO&KAITO)",
+            "duration_ms": 252667,
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/3lca3oPJceoWwcRgT0OpPv"
+            },
+            "artists": [
+              {
+                "name": "imie"
+              },
+              {
+                "name": "Hatsune Miku"
+              }
+            ],
+            "album": {
+              "name": "こたえて",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2732450b0f632f6550a7035960f",
+                  "width": 640,
+                  "height": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e022450b0f632f6550a7035960f",
+                  "width": 300,
+                  "height": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048512450b0f632f6550a7035960f",
                   "width": 64,
                   "height": 64
                 }
