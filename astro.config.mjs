@@ -8,6 +8,7 @@ import { codeTheme, codeTransformers } from './src/lib/markdown/code.mjs';
 import remarkAlerts from './src/lib/markdown/remark-alerts.mjs';
 import rehypeDedupeScripts from './src/lib/markdown/rehype-dedupe-scripts.mjs';
 import rehypeLazyImages from './src/lib/markdown/rehype-lazy-images.mjs';
+import rehypeExternalLinks from './src/lib/markdown/rehype-external-links.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -29,7 +30,7 @@ export default defineConfig({
   markdown: {
     gfm: true,
     remarkPlugins: [remarkMath, remarkAlerts],
-    rehypePlugins: [rehypeKatex, rehypeDedupeScripts, rehypeLazyImages],
+    rehypePlugins: [rehypeKatex, rehypeDedupeScripts, rehypeLazyImages, rehypeExternalLinks],
     syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },
     shikiConfig: {
       theme: codeTheme,
