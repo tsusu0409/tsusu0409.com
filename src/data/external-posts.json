@@ -1,5 +1,14 @@
 [
   {
+    "id": "omoshirokaiwai.com/posts/bestramen2026",
+    "title": "今年美味しかったラーメン",
+    "description": "僕が今年食べたラーメンの中で美味しかったものを列挙します",
+    "publishedAt": "2026-12-31T13:40:06.000Z",
+    "href": "https://omoshirokaiwai.com/posts/bestRamen2026",
+    "thumbnail": "https://assets.omoshirokaiwai.com/thumbnails/4f71ebec-cd2b-4f61-8bee-349b7980a949.jpeg",
+    "sourceName": "おもしろ界隈"
+  },
+  {
     "id": "omoshirokaiwai.com/posts/lets_1pass",
     "title": "パスワード管理を見直そう",
     "description": "パスワード管理ツールを1Passwordに移行した話",
