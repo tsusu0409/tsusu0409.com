@@ -4,11 +4,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import heicDecode from 'heic-decode';
 import sharp from 'sharp';
 
 const TARGET_IMAGE_DIRS = ['public/blogImages', 'public/recipeImages'];
 const TARGET_CONTENT_DIRS = ['src/content/blog', 'src/content/recipes'];
-const CONVERTIBLE_EXT = /\.(jpe?g|png)$/i;
+const CONVERTIBLE_EXT = /\.(jpe?g|png|hei[cf])$/i;
+const HEIC_EXT = /\.hei[cf]$/i;
 const MAX_EDGE = 1280;
 const AVIF_OPTIONS = { quality: 55, effort: 6 } as const;
 const CONCURRENCY = 4;
@@ -21,11 +23,11 @@ export function toPublicUrlPath(filePath: string): string {
 
 /**
  * Markdown 内の /blogImages/...・/recipeImages/... 参照のうち、
- * 対応する .avif ファイルが存在する旧拡張子（.jpg / .jpeg / .png）を .avif に書き換える。
+ * 対応する .avif ファイルが存在する旧拡張子（.jpg / .jpeg / .png / .heic / .heif）を .avif に書き換える。
  */
 export function rewriteImageRefs(markdown: string, avifUrlPaths: ReadonlySet<string>): string {
   return markdown.replace(
-    /(?<![a-zA-Z0-9._-])(\/(?:blogImages|recipeImages)\/[^\s"'()<>]+?)\.(?:jpe?g|png)\b/gi,
+    /(?<![a-zA-Z0-9._-])(\/(?:blogImages|recipeImages)\/[^\s"'()<>]+?)\.(?:jpe?g|png|hei[cf])\b/gi,
     (match, stem: string) => {
       const avifPath = `${stem}.avif`;
       return avifUrlPaths.has(avifPath) ? avifPath : match;
@@ -54,14 +56,23 @@ async function walkFiles(dir: string): Promise<string[]> {
   return results;
 }
 
+async function createSharpInstance(srcPath: string): Promise<sharp.Sharp> {
+  if (HEIC_EXT.test(srcPath)) {
+    const buffer = await fs.readFile(srcPath);
+    const { width, height, data } = await heicDecode({ buffer });
+    return sharp(data, { raw: { width, height, channels: 4 } });
+  }
+  return sharp(srcPath).rotate();
+}
+
 async function convertToAvif(srcPath: string): Promise<{ beforeBytes: number; afterBytes: number; dstPath: string }> {
   const dstPath = srcPath.replace(CONVERTIBLE_EXT, '.avif');
   const tmpPath = `${dstPath}.tmp`;
   const beforeStat = await fs.stat(srcPath);
 
   try {
-    await sharp(srcPath)
-      .rotate()
+    const image = await createSharpInstance(srcPath);
+    await image
       .resize({ width: MAX_EDGE, height: MAX_EDGE, fit: 'inside', withoutEnlargement: true })
       .avif(AVIF_OPTIONS)
       .toFile(tmpPath);
@@ -91,7 +102,7 @@ async function main() {
   let converted = 0;
 
   if (targets.length === 0) {
-    console.log('変換対象の JPEG / PNG 画像はありません。');
+    console.log('変換対象の JPEG / PNG / HEIC 画像はありません。');
   } else {
     console.log(`🔄 ${targets.length}件の画像を AVIF（長辺最大 ${MAX_EDGE}px, quality=${AVIF_OPTIONS.quality}）に変換します...`);
     let cursor = 0;
