@@ -7,13 +7,18 @@ test('rewriteImageRefs: 対象ディレクトリかつAVIFが存在するロー�
   const avifSet = new Set([
     '/blogImages/2026/0414/IMG_9812.avif',
     '/blogImages/2026/0414/IMG_9857.avif',
+    '/blogImages/2026/1231/01.avif',
     '/recipeImages/unagi-mazegohan.avif',
+    '/recipeImages/tamagoyaki.avif',
   ]);
 
   const input = [
     'thumb: "/blogImages/2026/0414/IMG_9812.PNG"',
     'image: "/recipeImages/unagi-mazegohan.png"',
     '![写真](/blogImages/2026/0414/IMG_9857.JPG)',
+    '![HEIC写真](/blogImages/2026/1231/01.HEIC)',
+    '![HEIF写真](/recipeImages/tamagoyaki.heif)',
+    '![未変換HEIC](/blogImages/2026/1231/not-converted.heic)',
     '![未変換](/blogImages/2026/0414/not-converted.jpg)',
     '![対象外](/images/v4/portrait.jpg)',
     '![外部](https://example.com/blogImages/2026/0414/IMG_9812.PNG)',
@@ -23,6 +28,9 @@ test('rewriteImageRefs: 対象ディレクトリかつAVIFが存在するロー�
     'thumb: "/blogImages/2026/0414/IMG_9812.avif"',
     'image: "/recipeImages/unagi-mazegohan.avif"',
     '![写真](/blogImages/2026/0414/IMG_9857.avif)',
+    '![HEIC写真](/blogImages/2026/1231/01.avif)',
+    '![HEIF写真](/recipeImages/tamagoyaki.avif)',
+    '![未変換HEIC](/blogImages/2026/1231/not-converted.heic)',
     '![未変換](/blogImages/2026/0414/not-converted.jpg)',
     '![対象外](/images/v4/portrait.jpg)',
     '![外部](https://example.com/blogImages/2026/0414/IMG_9812.PNG)',
